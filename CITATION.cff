@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: dataset
+title: "Comparison of Wilson and Yates Headwords"
+message: "If you use this dataset, please cite it using these metadata."
+authors:
+  - name: "Cologne Digital Sanskrit Lexicon project contributors"
+    website: https://www.sanskrit-lexicon.uni-koeln.de/
+license: CC-BY-SA-4.0
+repository-code: https://github.com/sanskrit-lexicon/Wil-YAT
+keywords:
+  - sanskrit
+  - lexicography
+  - headwords
+  - cologne-digital-sanskrit-lexicon

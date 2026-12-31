@@ -10,12 +10,18 @@ LANGS = {
 }
 def split(text):  # drop opening YAML block + first H1; return (meta, body)
     meta={}; L=text.splitlines(); i=0
-    if L and L[0].strip()=='---':
-        i=1
+    start=0
+    if L and re.fullmatch(r'_Created: .+ · Last updated: .+_', L[0].strip()):
+        start=1
+        while start<len(L) and not L[start].strip(): start+=1
+    if start<len(L) and L[start].strip()=='---':
+        i=start+1
         while i<len(L) and L[i].strip()!='---':
             m=re.match(r'\s*([A-Za-z_]+):\s*(.*)$', L[i])
             if m: meta[m.group(1)]=m.group(2).strip()
             i+=1
+        if start and (i==len(L) or not meta):
+            return {}, text.rstrip()
         i+=1
     while i<len(L) and not L[i].strip(): i+=1
     if i<len(L) and L[i].lstrip().startswith('# '): i+=1
